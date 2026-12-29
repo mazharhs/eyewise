@@ -1,5 +1,5 @@
 /* Keeps EyeWise on the phone. Change V whenever any file changes, so phones fetch the new version. */
-const V='eyewise-4.2-web2';
+const V='eyewise-4.2-web3';
 const FILES=["./", "app.js", "data.js", "dmsans.woff", "extra.js", "globe.js", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask.png", "icons.js", "logo.js", "manifest.webmanifest", "motion.js", "pwa.js", "world.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('eyewise-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
